@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(Surelin LANGUAGES CXX)
+add_executable(Surelin WIN32 src/main.cpp)
+target_compile_features(Surelin PRIVATE cxx_std_17)
+target_link_libraries(Surelin PRIVATE opengl32 user32 gdi32)
+if(MSVC)
+  target_compile_options(Surelin PRIVATE /W4 /permissive-)
+endif()

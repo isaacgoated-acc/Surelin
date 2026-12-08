@@ -11,6 +11,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            CMakeLists.txt
+            src/
+            .github/workflows/
       - name: Configure
         run: cmake -S . -B build -A x64
       - name: Compile

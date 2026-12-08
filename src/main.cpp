@@ -1,5 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <windowsx.h>
+#include <cstring>
 #include <gl/GL.h>
 #include <cmath>
 #include <vector>
@@ -36,7 +38,7 @@ static void text2d(float x,float y,const char* s) {
     glMatrixMode(GL_PROJECTION); glPushMatrix(); glLoadIdentity(); glOrtho(0,width,height,0,-1,1);
     glMatrixMode(GL_MODELVIEW); glPushMatrix(); glLoadIdentity();
     glDisable(GL_DEPTH_TEST); glColor3f(1,1,1); glRasterPos2f(x,y);
-    for(const char* p=s;*p;++p) wglUseFontBitmapsA(dc,(DWORD)*p,1,1000+(DWORD)*p);
+    glListBase(1000); glCallLists((GLsizei)std::strlen(s),GL_UNSIGNED_BYTE,s);
     glPopMatrix(); glMatrixMode(GL_PROJECTION); glPopMatrix(); glMatrixMode(GL_MODELVIEW); glEnable(GL_DEPTH_TEST);
 }
 static void perspective(float fov,float aspect,float n,float f) {
@@ -66,13 +68,12 @@ static void render() {
     glDisable(GL_CULL_FACE);
     glMatrixMode(GL_PROJECTION); glPushMatrix(); glLoadIdentity(); glOrtho(0,width,height,0,-1,1);
     glMatrixMode(GL_MODELVIEW); glPushMatrix(); glLoadIdentity(); glDisable(GL_DEPTH_TEST);
-    glColor3f(.05f,.07f,.1f); glBegin(GL_QUADS); glVertex2f(18,18);glVertex2f(520,18);glVertex2f(520,116);glVertex2f(18,116);glEnd();
-    glColor3f(1,1,1);
-    glRasterPos2f(34,43); const char* title="SURELIN  |  CUSTOM 3D GAME"; for(const char* p=title;*p;++p) glutDummy: glBitmap(0,0,0,0,8,0,nullptr);
-    glRasterPos2f(34,67); const char* info=mode==0?"BATTLEFIELD  |  Prototype arena":"FREETIME  |  Build mode"; for(const char* p=info;*p;++p) glBitmap(0,0,0,0,8,0,nullptr);
-    glRasterPos2f(34,91); const char* help="WASD move  |  SPACE jump  |  C camera  |  1 Battlefield  |  2 Freetime  |  ESC quit"; for(const char* p=help;*p;++p) glBitmap(0,0,0,0,8,0,nullptr);
-    if(mode==1){glRasterPos2f(34,111); const char* build="B place block  |  X remove last block"; for(const char* p=build;*p;++p) glBitmap(0,0,0,0,8,0,nullptr);}
-    glPopMatrix(); glMatrixMode(GL_PROJECTION); glPopMatrix(); glMatrixMode(GL_MODELVIEW); glEnable(GL_DEPTH_TEST);
+    glColor3f(.05f,.07f,.1f); glBegin(GL_QUADS); glVertex2f(18,18);glVertex2f(700,126);glVertex2f(700,18);glVertex2f(18,126);glEnd();
+    glPopMatrix(); glMatrixMode(GL_PROJECTION); glPopMatrix(); glMatrixMode(GL_MODELVIEW);
+    text2d(34,43,"SURELIN  |  CUSTOM 3D GAME");
+    text2d(34,67,mode==0?"BATTLEFIELD  |  Prototype arena":"FREETIME  |  Build mode");
+    text2d(34,91,"WASD move  |  SPACE jump  |  C camera  |  1 Battlefield  |  2 Freetime  |  ESC quit");
+    if(mode==1) text2d(34,113,"B place block  |  X remove last block");
     SwapBuffers(dc);
 }
 static LRESULT CALLBACK wndproc(HWND h,UINT m,WPARAM w,LPARAM l) {
@@ -93,7 +94,7 @@ int WINAPI WinMain(HINSTANCE inst,HINSTANCE,LPSTR,int show) {
     HWND h=CreateWindowA(wc.lpszClassName,"Surelin - Custom Game",WS_OVERLAPPEDWINDOW|WS_VISIBLE,CW_USEDEFAULT,CW_USEDEFAULT,width,height,nullptr,nullptr,inst,nullptr);
     dc=GetDC(h);PIXELFORMATDESCRIPTOR pfd{};pfd.nSize=sizeof(pfd);pfd.nVersion=1;pfd.dwFlags=PFD_DRAW_TO_WINDOW|PFD_SUPPORT_OPENGL|PFD_DOUBLEBUFFER;pfd.iPixelType=PFD_TYPE_RGBA;pfd.cColorBits=32;pfd.cDepthBits=24;pfd.iLayerType=PFD_MAIN_PLANE;
     int pf=ChoosePixelFormat(dc,&pfd);SetPixelFormat(dc,pf,&pfd);rc=wglCreateContext(dc);wglMakeCurrent(dc,rc);
-    glEnable(GL_DEPTH_TEST);glEnable(GL_COLOR_MATERIAL);glClearDepth(1);
+    glEnable(GL_DEPTH_TEST);glEnable(GL_COLOR_MATERIAL);glClearDepth(1);wglUseFontBitmapsA(dc,0,256,1000);
     MSG msg{};DWORD prev=GetTickCount();
     while(running){while(PeekMessageA(&msg,nullptr,0,0,PM_REMOVE)){TranslateMessage(&msg);DispatchMessageA(&msg);}
         DWORD now=GetTickCount();float dt=std::min(.04f,(now-prev)/1000.0f);prev=now;

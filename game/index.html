@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Surelin Game Preview</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="start" class="overlay">
+  <section class="panel">
+    <div class="brand">SURELIN <span>GAME</span></div>
+    <p class="eyebrow">CUSTOM ENGINE PREVIEW</p>
+    <h1>Choose your world</h1>
+    <p class="muted">A small playable foundation built directly on WebGL. No existing game engine.</p>
+    <div class="mode-grid">
+      <button class="mode" data-mode="Battlefield"><b>Battlefield</b><small>Explore the test arena</small></button>
+      <button class="mode" data-mode="Freetime"><b>Freetime</b><small>Build and edit your own space</small></button>
+    </div>
+    <p class="muted tiny">WASD move · Space jump · Mouse look · V camera · Esc release mouse</p>
+  </section>
+</div>
+<div id="hud" class="hidden">
+  <header><strong>SURELIN</strong><span id="modeName">Freetime</span><button id="leave">Leave</button></header>
+  <div class="crosshair">+</div>
+  <aside class="tools">
+    <button id="camera">Camera: Third Person</button>
+    <button id="build">Build: Off</button>
+    <label>Wall color<input id="color" type="color" value="#5c9ce6"></label>
+    <button id="place">Place wall</button>
+    <button id="remove">Remove last wall</button>
+    <p>Click the world to lock mouse. WASD to move, Space to jump.</p>
+  </aside>
+  <div id="toast">Preview build · Local only</div>
+</div>
+<script type="module" src="engine.js"></script>
+</body>
+</html>

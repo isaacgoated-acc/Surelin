@@ -1,0 +1,27 @@
+name: Build Surelin for Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/build-windows.yml"
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Compile
+        run: cmake --build build --config Release
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item build/Release/Surelin.exe dist/Surelin.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Surelin-Windows-x64
+          path: dist/Surelin.exe
+          if-no-files-found: error

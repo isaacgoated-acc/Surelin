@@ -53,7 +53,7 @@ static void render() {
     float cx=px,cy=py,cz=pz;
     if(!firstPerson){cx-=std::sin(yaw)*5;cz+=std::cos(yaw)*5;cy+=1.4f;}
     glRotatef(-pitch,1,0,0); glRotatef(-yaw*57.29578f,0,1,0); glTranslatef(-cx,-cy,-cz);
-    glEnable(GL_DEPTH_TEST); glEnable(GL_CULL_FACE); glCullFace(GL_BACK);
+    glEnable(GL_DEPTH_TEST); glDisable(GL_CULL_FACE);
     glBegin(GL_QUADS);
     glColor3f(.18f,.22f,.27f); glVertex3f(-45,0,-45);glVertex3f(45,0,-45);glVertex3f(45,0,45);glVertex3f(-45,0,45);
     glEnd();
@@ -68,7 +68,7 @@ static void render() {
     glDisable(GL_CULL_FACE);
     glMatrixMode(GL_PROJECTION); glPushMatrix(); glLoadIdentity(); glOrtho(0,width,height,0,-1,1);
     glMatrixMode(GL_MODELVIEW); glPushMatrix(); glLoadIdentity(); glDisable(GL_DEPTH_TEST);
-    glColor3f(.05f,.07f,.1f); glBegin(GL_QUADS); glVertex2f(18,18);glVertex2f(700,126);glVertex2f(700,18);glVertex2f(18,126);glEnd();
+    glColor3f(.05f,.07f,.1f); glBegin(GL_QUADS); glVertex2f(18,18);glVertex2f(700,18);glVertex2f(700,126);glVertex2f(18,126);glEnd();
     glPopMatrix(); glMatrixMode(GL_PROJECTION); glPopMatrix(); glMatrixMode(GL_MODELVIEW);
     text2d(34,43,"SURELIN  |  CUSTOM 3D GAME");
     text2d(34,67,mode==0?"BATTLEFIELD  |  Prototype arena":"FREETIME  |  Build mode");
